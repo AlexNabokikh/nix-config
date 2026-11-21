@@ -7,4 +7,4 @@ vim.g.snacks_animate = false
 vim.filetype.add({
   extension = { tofu = "opentofu" },
 })
-vim.treesitter.language.register("terraform", { "opentofu", "opentofu-vars" })
+vim.treesitter.language.register("terraform", "opentofu")

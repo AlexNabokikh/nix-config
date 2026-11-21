@@ -22,7 +22,6 @@ in
       go
       jq
       nh
-      nodejs
       openconnect
       opentofu
       pipenv

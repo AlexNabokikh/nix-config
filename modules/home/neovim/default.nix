@@ -8,7 +8,6 @@
 
     extraPackages = with pkgs; [
       bash-language-server
-      eslint
       golangci-lint
       gopls
       gotools

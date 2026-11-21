@@ -4,8 +4,6 @@ return {
     linters_by_ft = {
       dockerfile = { "hadolint" },
       go = { "golangcilint" },
-      javascript = { "eslint" },
-      javascriptreact = { "eslint" },
       markdown = { "markdownlint" },
       opentofu = { "tflint" },
       terraform = { "tflint" },
