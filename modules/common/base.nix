@@ -27,6 +27,7 @@
     # Home Manager owns compinit and the prompt.
     programs.zsh = {
       enable = true;
+      enableBashCompletion = false;
       enableGlobalCompInit = false;
       promptInit = "";
     };

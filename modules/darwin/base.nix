@@ -15,8 +15,6 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";
 
-  programs.zsh.enableBashCompletion = false;
-
   users.users.${config.user.name} = {
     home = "/Users/${config.user.name}";
   };
