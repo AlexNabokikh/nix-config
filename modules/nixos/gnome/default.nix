@@ -1,13 +1,15 @@
 # GNOME desktop (system side). The user session lives in ./session.nix.
-{ lib, pkgs, ... }:
 {
-  home-manager.sharedModules = [ ./session.nix ];
+  config,
+  pkgs,
+  ...
+}:
+{
+  home-manager.users.${config.user.name}.imports = [ ./session.nix ];
 
   # Compile en_IE into glibc so GNOME's Formats setting (./session.nix) can use it.
   # The timezone is set imperatively in GNOME Settings / `timedatectl`, as on macOS.
   i18n.extraLocales = [ "en_IE.UTF-8/UTF-8" ];
-
-  i18n.inputMethod.enable = false;
 
   services = {
     avahi.enable = false;
@@ -16,7 +18,6 @@
     dleyna.enable = false;
     geoclue2.enable = false;
     gnome = {
-      evolution-data-server.enable = lib.mkForce false;
       gnome-browser-connector.enable = false;
       gnome-initial-setup.enable = false;
       gnome-online-accounts.enable = false;

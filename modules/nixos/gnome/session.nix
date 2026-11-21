@@ -32,22 +32,22 @@ let
 
   customKeybindings = {
     alacritty = {
-      binding = "<Shift><Super>Return";
+      binding = "<Super><Shift>Return";
       command = "alacritty";
       name = "Alacritty";
     };
     brave = {
-      binding = "<Shift><Super>b";
+      binding = "<Super><Shift>b";
       command = "brave";
       name = "Brave";
     };
     files = {
-      binding = "<Shift><Super>f";
+      binding = "<Super><Shift>f";
       command = "nautilus";
       name = "Files";
     };
     telegram = {
-      binding = "<Shift><Super>t";
+      binding = "<Super><Shift>t";
       command = "Telegram";
       name = "Telegram";
     };
@@ -206,6 +206,7 @@ in
         );
 
         logout = [ "<Alt><Ctrl>q" ];
+        rotate-video-lock-static = [ ];
         screensaver = [ "<Alt><Ctrl>l" ];
       };
 
@@ -274,7 +275,7 @@ in
       "org/gnome/shell/keybindings" = {
         focus-active-notification = [ ];
         screenshot = [ ];
-        show-screen-recording-ui = [ "<Shift><Super>r" ];
+        show-screen-recording-ui = [ "<Super><Shift>r" ];
         show-screenshot-ui = [ ];
 
         toggle-quick-settings = [ "<Super>c" ];
