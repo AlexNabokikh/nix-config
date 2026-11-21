@@ -52,7 +52,7 @@ in
       };
 
       terminal.shell = {
-        program = lib.getExe config.programs.zsh.package;
+        program = "${config.home.profileDirectory}/bin/zsh";
         args = [
           "-l"
           "-c"

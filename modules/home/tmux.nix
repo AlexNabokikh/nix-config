@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
@@ -13,7 +12,7 @@
     keyMode = "vi";
     mouse = true;
     prefix = "C-q";
-    shell = lib.getExe config.programs.zsh.package;
+    shell = "${config.home.profileDirectory}/bin/zsh";
     terminal = "tmux-256color";
 
     plugins = [
