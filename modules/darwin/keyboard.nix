@@ -112,7 +112,7 @@
             HIDKeyboardModifierMappingSrc = 30064771303;
             HIDKeyboardModifierMappingDst = 30064771302;
           }
-          # Section symbol ->  backtick/tilde
+          # Swap section symbol (§) and backtick/tilde
           {
             HIDKeyboardModifierMappingSrc = 30064771125;
             HIDKeyboardModifierMappingDst = 30064771172;
