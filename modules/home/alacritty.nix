@@ -85,7 +85,7 @@ in
           chars = promptNewline;
         }
         {
-          key = "Slash";
+          key = "/";
           mods = "Control";
           mode = "~Vi|~Search";
           chars = unitSeparator;
