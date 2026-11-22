@@ -5,6 +5,7 @@
       config-version = 2;
 
       on-focus-changed = [ "move-mouse window-lazy-center" ];
+      on-focused-monitor-changed = [ ];
       automatically-unhide-macos-hidden-apps = true;
 
       gaps = {
