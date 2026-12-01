@@ -19,9 +19,12 @@
 
     gpg.enable = true;
 
-    diff-so-fancy = {
+    delta = {
       enable = true;
       enableGitIntegration = true;
+      options = {
+        syntax-theme = "ansi";
+      };
     };
 
     lazygit = {
@@ -30,7 +33,7 @@
         gui.showNumstatInFilesView = true;
         git.diffRenderers = [
           {
-            command = "diff-so-fancy";
+            command = "delta --paging=never";
           }
         ];
       };
