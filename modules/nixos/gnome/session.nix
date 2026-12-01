@@ -98,7 +98,6 @@ in
         auto-move-windows
         blur-my-shell
         clipboard-history
-        just-perfection
         pop-shell
         rounded-window-corners-reborn
       ]
@@ -219,22 +218,11 @@ in
         "steam.desktop:4"
       ];
 
-      "org/gnome/shell/extensions/blur-my-shell/popup".static-blur = true;
-
       "org/gnome/shell/extensions/clipboard-history" = {
         cache-size = 20;
         display-mode = 3;
         history-size = 100;
-        next-entry = [ "<Shift><Alt>j" ];
-        prev-entry = [ "<Shift><Alt>k" ];
         toggle-menu = [ "<Shift><Alt>v" ];
-      };
-
-      "org/gnome/shell/extensions/just-perfection" = {
-        animation = 0;
-        dash = false;
-        notification-banner-position = 2;
-        support-notifier-type = 0;
       };
 
       "org/gnome/shell/extensions/pop-shell" = {
