@@ -29,6 +29,9 @@
       # Derive tmux's UI colours directly from terminal ANSI colours.
       set -s theme terminal
 
+      # Renumber windows automatically when one is closed.
+      set -g renumber-windows on
+
       # Minimal centered status bar on the terminal background.
       set -g status-style "bg=default,fg=brightblack"
       set -g status-justify absolute-centre
@@ -49,6 +52,11 @@
       set -s set-clipboard on
       # Forward tmux-wrapped terminal sequences, including clipboard requests
       set -g allow-passthrough on
+
+      # Vi copy-mode selection and yank bindings
+      bind -T copy-mode-vi v send-keys -X begin-selection
+      bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+      bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
 
       # Split panes while preserving the current directory
       unbind '"'
