@@ -9,24 +9,9 @@ let
   wallpaperDark = ../../../assets/wallpapers/wallpaper-dark.png;
 
   inherit (lib.hm.gvariant)
-    mkArray
-    mkDictionaryEntry
     mkTuple
     mkUint32
-    mkVariant
     ;
-
-  mkVariantDictionary =
-    attrs:
-    mkArray "{sv}" (
-      lib.mapAttrsToList (
-        name: value:
-        mkDictionaryEntry [
-          name
-          (mkVariant value)
-        ]
-      ) attrs
-    );
 
   customKeybindingPath = "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings";
 
@@ -99,7 +84,7 @@ in
         blur-my-shell
         clipboard-history
         pop-shell
-        rounded-window-corners-reborn
+        rounded-window-corners-native
       ]
     );
   };
@@ -129,7 +114,6 @@ in
 
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
-        enable-animations = false;
         enable-hot-corners = false;
         show-battery-percentage = true;
       };
@@ -230,32 +214,6 @@ in
         gap-outer = mkUint32 1;
         mouse-cursor-focus-location = mkUint32 4;
         tile-by-default = true;
-      };
-
-      "org/gnome/shell/extensions/rounded-window-corners-reborn" = {
-        border-width = 1;
-        settings-version = mkUint32 9;
-        global-rounded-corner-settings = mkVariantDictionary {
-          padding = mkVariantDictionary {
-            left = mkUint32 1;
-            right = mkUint32 1;
-            top = mkUint32 1;
-            bottom = mkUint32 1;
-          };
-          keepRoundedCorners = mkVariantDictionary {
-            maximized = false;
-            fullscreen = false;
-          };
-          borderRadius = mkUint32 15;
-          smoothing = 0.0;
-          borderColor = mkTuple [
-            1.0
-            1.0
-            1.0
-            0.07
-          ];
-          enabled = true;
-        };
       };
 
       "org/gnome/shell".favorite-apps = [ ];
