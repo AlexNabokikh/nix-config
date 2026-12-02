@@ -16,19 +16,6 @@
       kns = "kubens";
     };
 
-    starship.settings.kubernetes = {
-      contexts = [
-        {
-          context_pattern = ".*/(?P<cluster>.+)";
-          context_alias = "$cluster";
-        }
-      ];
-      disabled = false;
-      format = "[$symbol$context( $namespace)]($style)";
-      right_format = "$kubernetes";
-      symbol = "󱃾 ";
-    };
-
     k9s = {
       enable = true;
       settings.k9s.ui = {
