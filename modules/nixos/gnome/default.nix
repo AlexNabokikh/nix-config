@@ -18,6 +18,7 @@
     dleyna.enable = false;
     geoclue2.enable = false;
     gnome = {
+      core-apps.enable = false;
       gnome-browser-connector.enable = false;
       gnome-initial-setup.enable = false;
       gnome-online-accounts.enable = false;
@@ -25,38 +26,28 @@
       gnome-user-share.enable = false;
       localsearch.enable = false;
       rygel.enable = false;
+      sushi.enable = true;
       tinysparql.enable = false;
     };
     speechd.enable = false;
   };
 
-  programs.bash.vteIntegration = false;
-  programs.zsh.vteIntegration = false;
+  programs.seahorse.enable = true;
 
-  environment.gnome.excludePackages = with pkgs; [
-    baobab
-    decibels
-    epiphany
-    gnome-calendar
-    gnome-characters
-    gnome-clocks
-    gnome-connections
-    gnome-console
-    gnome-contacts
-    gnome-disk-utility
-    gnome-font-viewer
-    gnome-logs
-    gnome-maps
-    gnome-music
-    gnome-system-monitor
-    gnome-tecla
-    gnome-tour
-    gnome-user-docs
-    gnome-weather
-    orca
-    papers
-    simple-scan
-    snapshot
-    yelp
-  ];
+  environment = {
+    systemPackages = with pkgs; [
+      gnome-calculator
+      gnome-text-editor
+      loupe
+      nautilus
+      showtime
+    ];
+
+    gnome.excludePackages = with pkgs; [
+      gnome-tecla
+      gnome-tour
+      gnome-user-docs
+      orca
+    ];
+  };
 }

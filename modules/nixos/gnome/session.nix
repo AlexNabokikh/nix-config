@@ -52,22 +52,17 @@ in
   home = {
     pointerCursor = {
       enable = true;
+      dotIcons.enable = false;
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
     };
     # GNOME/gsd-xsettings picks the cursor size itself (scaling-aware); don't pin it.
     sessionVariables.XCURSOR_SIZE = null;
 
-    packages = [ pkgs.gradia ];
-  };
-
-  gtk = {
-    enable = true;
-    gtk2.enable = false;
-    iconTheme = {
-      name = "MoreWaita";
-      package = pkgs.morewaita-icon-theme;
-    };
+    packages = with pkgs; [
+      gradia
+      morewaita-icon-theme
+    ];
   };
 
   qt = {
@@ -115,6 +110,7 @@ in
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
         enable-hot-corners = false;
+        icon-theme = "MoreWaita";
         show-battery-percentage = true;
       };
 
