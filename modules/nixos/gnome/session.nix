@@ -37,7 +37,7 @@ let
       name = "Telegram";
     };
     gradia-full = {
-      binding = "<Ctrl><Alt>s";
+      binding = "<Control><Alt>s";
       command = "gradia --screenshot=full";
       name = "Gradia Full Screenshot";
     };
@@ -184,9 +184,9 @@ in
           builtins.attrNames customKeybindings
         );
 
-        logout = [ "<Alt><Ctrl>q" ];
+        logout = [ "<Control><Alt>q" ];
         rotate-video-lock-static = [ ];
-        screensaver = [ "<Alt><Ctrl>l" ];
+        screensaver = [ "<Control><Alt>l" ];
       };
 
       "org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
