@@ -62,6 +62,7 @@ in
     packages = with pkgs; [
       gradia
       morewaita-icon-theme
+      wl-clipboard
     ];
   };
 

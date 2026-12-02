@@ -4,6 +4,11 @@
   pkgs,
   ...
 }:
+let
+  docker = pkgs.writeShellScriptBin "docker" ''
+    exec ${lib.getExe pkgs.podman} "$@"
+  '';
+in
 {
   imports = [
     ../common.nix
@@ -13,6 +18,12 @@
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";
+
+  environment.systemPackages = [
+    docker
+    pkgs.mos
+    pkgs.podman
+  ];
 
   users.users.${config.user.name} = {
     home = "/Users/${config.user.name}";

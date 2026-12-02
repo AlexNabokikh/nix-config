@@ -24,9 +24,9 @@
     plymouth.enable = true;
   };
 
+  networking.networkmanager.enable = true;
   systemd.services.NetworkManager-wait-online.enable = false;
 
-  # CLI tools and the macOS docker shim live in modules/home/packages.nix.
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
