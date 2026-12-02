@@ -8,7 +8,6 @@
 
     extraPackages = with pkgs; [
       bash-language-server
-      gcc
       gnumake
       golangci-lint
       gopls
@@ -23,6 +22,7 @@
       pyright
       ruff
       shfmt
+      stdenv.cc
       stylua
       tflint
       tofu-ls

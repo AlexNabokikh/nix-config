@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -6,6 +7,8 @@ let
   copyCmd = if pkgs.stdenv.hostPlatform.isDarwin then "pbcopy" else "wl-copy";
 in
 {
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.wl-clipboard ];
+
   programs = {
     zsh = {
       enable = true;
@@ -55,7 +58,6 @@ in
           + "$git_branch$git_commit$git_state$git_status"
           + "$nix_shell$cmd_duration"
           + "$line_break$jobs$status$character";
-        right_format = "$kubernetes";
       };
     };
   };
