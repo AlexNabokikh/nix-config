@@ -8,6 +8,8 @@
 
     extraPackages = with pkgs; [
       bash-language-server
+      gcc
+      gnumake
       golangci-lint
       gopls
       gotools

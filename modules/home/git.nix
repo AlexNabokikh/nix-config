@@ -1,4 +1,3 @@
-{ lib, pkgs, ... }:
 {
   programs = {
     git = {
@@ -38,10 +37,5 @@
         ];
       };
     };
-  };
-
-  services.gpg-agent = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-    enable = true;
-    pinentry.package = pkgs.pinentry-gnome3;
   };
 }

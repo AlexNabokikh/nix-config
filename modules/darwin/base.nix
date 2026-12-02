@@ -1,13 +1,12 @@
 {
   config,
-  inputs,
   lib,
+  pkgs,
   ...
 }:
 {
   imports = [
-    inputs.home-manager.darwinModules.home-manager
-    ../common/base.nix
+    ../common.nix
     ./aerospace.nix
     ./keyboard.nix
     ./system-preferences.nix

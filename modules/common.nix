@@ -35,7 +35,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      users.${config.user.name}.imports = [ ../home/base.nix ];
+      users.${config.user.name}.imports = [ ./home/base.nix ];
     };
   };
 }

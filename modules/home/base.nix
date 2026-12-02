@@ -2,11 +2,9 @@
 {
   imports = [
     ./alacritty.nix
-    ./btop.nix
     ./git.nix
     ./k8s.nix
     ./neovim
-    ./opencode.nix
     ./packages.nix
     ./scripts
     ./shell.nix

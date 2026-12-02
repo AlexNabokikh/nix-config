@@ -1,8 +1,5 @@
 {
-  imports = [
-    ./hardware.nix
-    ../../modules/nixos/base.nix
-  ];
+  imports = [ ./hardware.nix ];
 
   networking.hostName = "xps";
   user.name = "nabokikh";

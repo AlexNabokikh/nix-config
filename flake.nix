@@ -15,29 +15,45 @@
     };
   };
 
-  outputs = inputs: {
-    nixosConfigurations = {
-      energy = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/energy ];
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      nix-darwin,
+      ...
+    }:
+    {
+      nixosConfigurations = {
+        energy = nixpkgs.lib.nixosSystem {
+          modules = [
+            home-manager.nixosModules.home-manager
+            ./modules/nixos/base.nix
+            ./hosts/energy
+          ];
+        };
+
+        xps = nixpkgs.lib.nixosSystem {
+          modules = [
+            home-manager.nixosModules.home-manager
+            ./modules/nixos/base.nix
+            ./hosts/xps
+          ];
+        };
       };
 
-      xps = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/xps ];
+      darwinConfigurations = {
+        "PL-OLX-KCGXHGK3PY" = nix-darwin.lib.darwinSystem {
+          modules = [
+            home-manager.darwinModules.home-manager
+            ./modules/darwin/base.nix
+            ./hosts/work-mac
+          ];
+        };
+      };
+
+      formatter = {
+        x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+        aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
       };
     };
-
-    darwinConfigurations = {
-      "PL-OLX-KCGXHGK3PY" = inputs.nix-darwin.lib.darwinSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/work-mac ];
-      };
-    };
-
-    formatter = {
-      x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
-      aarch64-darwin = inputs.nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
-    };
-  };
 }

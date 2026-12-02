@@ -1,13 +1,11 @@
 {
   config,
-  inputs,
   pkgs,
   ...
 }:
 {
   imports = [
-    inputs.home-manager.nixosModules.home-manager
-    ../common/base.nix
+    ../common.nix
     ./gnome
   ];
 
