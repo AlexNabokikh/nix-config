@@ -29,6 +29,7 @@
       sushi.enable = true;
       tinysparql.enable = false;
     };
+    orca.enable = false;
     speechd.enable = false;
   };
 
@@ -47,7 +48,6 @@
       gnome-tecla
       gnome-tour
       gnome-user-docs
-      orca
     ];
   };
 }
