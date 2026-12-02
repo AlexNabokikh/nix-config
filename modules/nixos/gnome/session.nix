@@ -65,11 +65,6 @@ in
     ];
   };
 
-  services.gpg-agent = {
-    enable = true;
-    pinentry.package = pkgs.pinentry-gnome3;
-  };
-
   qt = {
     enable = true;
     platformTheme.name = "xdgdesktopportal";
@@ -91,16 +86,32 @@ in
 
   dconf.settings = lib.mkMerge [
     {
-      "be/alexandervanhee/gradia" = {
-        exit-method = "none";
-        overwrite-screenshot = true;
-      };
-
+      # Appearance & desktop
       "org/gnome/desktop/background" = {
         picture-uri = "file://${wallpaperLight}";
         picture-uri-dark = "file://${wallpaperDark}";
       };
 
+      "org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        enable-hot-corners = false;
+        icon-theme = "MoreWaita";
+        show-battery-percentage = true;
+      };
+
+      "org/gnome/settings-daemon/plugins/color" = {
+        night-light-enabled = true;
+        night-light-schedule-automatic = false;
+        night-light-temperature = mkUint32 4000;
+      };
+
+      "org/gnome/desktop/session".idle-delay = mkUint32 0;
+      "org/gnome/desktop/sound".event-sounds = false;
+      "org/gnome/gnome-session".logout-prompt = false;
+      "org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
+      "org/gnome/shell".favorite-apps = [ ];
+
+      # Input & peripherals
       "org/gnome/desktop/input-sources".sources = [
         (mkTuple [
           "xkb"
@@ -112,23 +123,14 @@ in
         ])
       ];
 
-      "org/gnome/desktop/interface" = {
-        color-scheme = "prefer-dark";
-        enable-hot-corners = false;
-        icon-theme = "MoreWaita";
-        show-battery-percentage = true;
-      };
-
       "org/gnome/desktop/peripherals/keyboard" = {
         delay = mkUint32 250;
         repeat-interval = mkUint32 20;
       };
 
       "org/gnome/desktop/peripherals/mouse".accel-profile = "flat";
-      "org/gnome/desktop/session".idle-delay = mkUint32 0;
-      "org/gnome/desktop/sound".event-sounds = false;
-      "org/gnome/gnome-session".logout-prompt = false;
 
+      # Keybindings
       "org/gnome/desktop/wm/keybindings" = {
         close = [ "<Super>q" ];
         minimize = [ ];
@@ -160,28 +162,9 @@ in
         move-to-workspace-5 = [ "<Super><Shift>5" ];
       };
 
-      "org/gnome/desktop/wm/preferences" = {
-        button-layout = "";
-        focus-mode = "sloppy";
-      };
-
-      "org/gnome/mutter" = {
-        auto-maximize = false;
-        edge-tiling = false;
-        focus-change-on-pointer-rest = false;
-      };
-
       "org/gnome/mutter/keybindings" = {
         toggle-tiled-left = [ ];
         toggle-tiled-right = [ ];
-      };
-
-      "org/gnome/nautilus/preferences".default-folder-viewer = "list-view";
-
-      "org/gnome/settings-daemon/plugins/color" = {
-        night-light-enabled = true;
-        night-light-schedule-automatic = false;
-        night-light-temperature = mkUint32 4000;
       };
 
       "org/gnome/settings-daemon/plugins/media-keys" = {
@@ -193,31 +176,6 @@ in
         rotate-video-lock-static = [ ];
         screensaver = [ "<Control><Alt>l" ];
       };
-
-      "org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
-
-      "org/gnome/shell/extensions/auto-move-windows".application-list = [
-        "brave-browser.desktop:1"
-        "Alacritty.desktop:2"
-        "org.telegram.desktop.desktop:3"
-        "steam.desktop:4"
-      ];
-
-      "org/gnome/shell/extensions/clipboard-history" = {
-        cache-size = 20;
-        display-mode = 3;
-        history-size = 100;
-        toggle-menu = [ "<Shift><Alt>v" ];
-      };
-
-      "org/gnome/shell/extensions/pop-shell" = {
-        gap-inner = mkUint32 1;
-        gap-outer = mkUint32 1;
-        mouse-cursor-focus-location = mkUint32 4;
-        tile-by-default = true;
-      };
-
-      "org/gnome/shell".favorite-apps = [ ];
 
       "org/gnome/shell/keybindings" = {
         focus-active-notification = [ ];
@@ -239,6 +197,46 @@ in
         switch-to-application-9 = [ ];
       };
 
+      # Window management, tiling & extensions
+      "org/gnome/desktop/wm/preferences" = {
+        button-layout = "";
+        focus-mode = "sloppy";
+      };
+
+      "org/gnome/mutter" = {
+        auto-maximize = false;
+        edge-tiling = false;
+        focus-change-on-pointer-rest = false;
+      };
+
+      "org/gnome/shell/extensions/pop-shell" = {
+        gap-inner = mkUint32 1;
+        gap-outer = mkUint32 1;
+        mouse-cursor-focus-location = mkUint32 4;
+        tile-by-default = true;
+      };
+
+      "org/gnome/shell/extensions/auto-move-windows".application-list = [
+        "brave-browser.desktop:1"
+        "Alacritty.desktop:2"
+        "org.telegram.desktop.desktop:3"
+        "steam.desktop:4"
+      ];
+
+      "org/gnome/shell/extensions/clipboard-history" = {
+        cache-size = 20;
+        display-mode = 3;
+        history-size = 100;
+        toggle-menu = [ "<Shift><Alt>v" ];
+      };
+
+      # Apps & locale
+      "be/alexandervanhee/gradia" = {
+        exit-method = "none";
+        overwrite-screenshot = true;
+      };
+
+      "org/gnome/nautilus/preferences".default-folder-viewer = "list-view";
       "org/gtk/gtk4/settings/file-chooser".show-hidden = true;
 
       # Regional formats; the locale is compiled in by i18n.extraLocales in ./default.nix.
