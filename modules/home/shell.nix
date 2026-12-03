@@ -7,7 +7,10 @@ let
   copyCmd = if pkgs.stdenv.hostPlatform.isDarwin then "pbcopy" else "wl-copy";
 in
 {
-  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.wl-clipboard ];
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    pkgs.gnumake
+    pkgs.wl-clipboard
+  ];
 
   programs = {
     zsh = {

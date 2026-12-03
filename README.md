@@ -56,7 +56,6 @@ Personal values live where they are used:
 - Terminal font package, family, and size: [`modules/home/alacritty.nix`](modules/home/alacritty.nix)
 - Keyboard layouts and regional formats: [`modules/nixos/gnome/session.nix`](modules/nixos/gnome/session.nix) and [`modules/nixos/gnome/default.nix`](modules/nixos/gnome/default.nix)
 - Username: `user.name` in each file under `hosts/` (and the NixOS user description in [`modules/nixos/base.nix`](modules/nixos/base.nix))
-- Project switcher directory: [`modules/home/scripts/bin/cd-to-project`](modules/home/scripts/bin/cd-to-project) (defaults to `$HOME/Documents/repositories`, overridable via `PROJECTS_DIR`)
 
 Replace the wallpaper files with your own:
 
