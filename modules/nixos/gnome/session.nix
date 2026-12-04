@@ -49,21 +49,10 @@ let
   };
 in
 {
-  home = {
-    pointerCursor = {
-      enable = true;
-      dotIcons.enable = false;
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-    };
-    # GNOME/gsd-xsettings picks the cursor size itself (scaling-aware); don't pin it.
-    sessionVariables.XCURSOR_SIZE = null;
-
-    packages = with pkgs; [
-      gradia
-      morewaita-icon-theme
-    ];
-  };
+  home.packages = with pkgs; [
+    gradia
+    morewaita-icon-theme
+  ];
 
   qt = {
     enable = true;
