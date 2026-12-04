@@ -18,20 +18,29 @@
   outputs = inputs: {
     nixosConfigurations = {
       energy = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/energy ];
+        modules = [
+          inputs.home-manager.nixosModules.home-manager
+          ./modules/nixos/base.nix
+          ./hosts/energy
+        ];
       };
 
       xps = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/xps ];
+        modules = [
+          inputs.home-manager.nixosModules.home-manager
+          ./modules/nixos/base.nix
+          ./hosts/xps
+        ];
       };
     };
 
     darwinConfigurations = {
       "PL-OLX-KCGXHGK3PY" = inputs.nix-darwin.lib.darwinSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/work-mac ];
+        modules = [
+          inputs.home-manager.darwinModules.home-manager
+          ./modules/darwin/base.nix
+          ./hosts/work-mac
+        ];
       };
     };
 

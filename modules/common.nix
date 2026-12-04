@@ -6,7 +6,7 @@
 }:
 {
   options.user.name = lib.mkOption {
-    type = lib.types.str;
+    type = lib.types.nonEmptyStr;
     description = "Primary username for this system (set per host).";
   };
 
@@ -35,7 +35,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      users.${config.user.name}.imports = [ ../home/base.nix ];
+      users.${config.user.name}.imports = [ ./home/base.nix ];
     };
   };
 }

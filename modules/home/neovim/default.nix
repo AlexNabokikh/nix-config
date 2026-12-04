@@ -11,7 +11,6 @@
       golangci-lint
       gopls
       gotools
-      hadolint
       helm-ls
       lua-language-server
       markdownlint-cli
@@ -21,6 +20,7 @@
       pyright
       ruff
       shfmt
+      stdenv.cc
       stylua
       tflint
       tofu-ls
