@@ -1,17 +1,4 @@
 {
-  lib,
-  pkgs,
-  ...
-}:
-let
-  copyCmd = if pkgs.stdenv.hostPlatform.isDarwin then "pbcopy" else "wl-copy";
-in
-{
-  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-    pkgs.gnumake
-    pkgs.wl-clipboard
-  ];
-
   programs = {
     zsh = {
       enable = true;
@@ -35,7 +22,6 @@ in
       defaultOptions = [
         "--bind '?:toggle-preview'"
         "--bind 'ctrl-e:execute(nvim -- {+})'"
-        "--bind 'ctrl-y:execute-silent(echo {+} | ${copyCmd})'"
         "--color=base16,border:bright-black"
         "--gutter=' '"
         "--height=40%"
@@ -61,19 +47,6 @@ in
           + "$git_branch$git_commit$git_state$git_status"
           + "$nix_shell$cmd_duration"
           + "$line_break$jobs$status$character";
-        right_format = "$kubernetes";
-
-        kubernetes = {
-          contexts = [
-            {
-              context_pattern = ".*/(?P<cluster>.+)";
-              context_alias = "$cluster";
-            }
-          ];
-          disabled = false;
-          format = "[$symbol$context( $namespace)]($style)";
-          symbol = "󱃾 ";
-        };
       };
     };
   };
