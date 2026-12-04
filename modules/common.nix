@@ -6,7 +6,7 @@
 }:
 {
   options.user.name = lib.mkOption {
-    type = lib.types.str;
+    type = lib.types.nonEmptyStr;
     description = "Primary username for this system (set per host).";
   };
 

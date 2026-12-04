@@ -9,6 +9,7 @@
       "com.apple.sound.beep.volume" = 0.000;
       AppleInterfaceStyle = "Dark";
       AppleShowAllExtensions = true;
+      AppleShowAllFiles = true;
       NSAutomaticWindowAnimationsEnabled = false;
       NSDocumentSaveNewDocumentsToCloud = false;
       NSNavPanelExpandedStateForSaveMode = true;
@@ -26,7 +27,6 @@
     };
 
     finder = {
-      AppleShowAllFiles = true;
       CreateDesktop = false;
       FXDefaultSearchScope = "SCcf";
       FXEnableExtensionChangeWarning = false;

@@ -93,9 +93,9 @@ sudo nixos-generate-config --show-hardware-config > hosts/laptop/hardware.nix
 Register it under `nixosConfigurations` in `flake.nix`:
 
 ```nix
-laptop = nixpkgs.lib.nixosSystem {
+laptop = inputs.nixpkgs.lib.nixosSystem {
   modules = [
-    home-manager.nixosModules.home-manager
+    inputs.home-manager.nixosModules.home-manager
     ./modules/nixos/base.nix
     ./hosts/laptop
   ];
