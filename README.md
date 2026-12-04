@@ -86,7 +86,7 @@ sudo nixos-generate-config --show-hardware-config > hosts/laptop/hardware.nix
 
   networking.hostName = "laptop";
   user.name = "your-user";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
 ```
 

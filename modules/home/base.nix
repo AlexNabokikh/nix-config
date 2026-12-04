@@ -11,6 +11,6 @@
     ./tmux.nix
   ];
 
-  home.stateVersion = lib.mkDefault "26.05";
+  home.stateVersion = lib.mkDefault "26.11";
   xdg.enable = true;
 }
