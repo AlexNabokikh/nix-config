@@ -32,7 +32,7 @@
         shift-2 = {
           shortCut = "Shift-2";
           description = "Show deployments";
-          command = "dp";
+          command = "deployments";
         };
         shift-3 = {
           shortCut = "Shift-3";
