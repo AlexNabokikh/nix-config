@@ -4,7 +4,6 @@ return {
     linters_by_ft = {
       go = { "golangcilint" },
       markdown = { "markdownlint" },
-      opentofu = { "tflint" },
       terraform = { "tflint" },
     },
     linters = {
