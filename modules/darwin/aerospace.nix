@@ -115,19 +115,19 @@
 
       on-window-detected = [
         {
-          "if".app-id = "com.brave.Browser";
+          "if" = "test %{app-bundle-id} = com.brave.Browser";
           run = "move-node-to-workspace 1";
         }
         {
-          "if".app-id = "org.alacritty";
+          "if" = "test %{app-bundle-id} = org.alacritty";
           run = "move-node-to-workspace 2";
         }
         {
-          "if".app-id = "com.tdesktop.Telegram";
+          "if" = "test %{app-bundle-id} = com.tdesktop.Telegram";
           run = "move-node-to-workspace 3";
         }
         {
-          "if".app-id = "us.zoom.xos";
+          "if" = "test %{app-bundle-id} = us.zoom.xos";
           run = "move-node-to-workspace 5";
         }
       ];
