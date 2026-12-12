@@ -11,17 +11,12 @@
 
   programs.steam = {
     enable = true;
-    fontPackages = with pkgs; [
-      adwaita-icon-theme
-    ];
+    extraPackages = [ pkgs.adwaita-icon-theme ];
   };
 
-  # Low audio latency for gaming
+  # Lower the default audio quantum for gaming.
   services.pipewire.extraConfig.pipewire."10-gaming" = {
-    "context.properties" = {
-      "default.clock.quantum" = 256;
-      "default.clock.min-quantum" = 256;
-    };
+    "context.properties"."default.clock.quantum" = 256;
   };
 
   networking.hostName = "energy";
