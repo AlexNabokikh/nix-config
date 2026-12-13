@@ -205,7 +205,6 @@ in
         "brave-browser.desktop:1"
         "Alacritty.desktop:2"
         "org.telegram.desktop.desktop:3"
-        "steam.desktop:4"
       ];
 
       "org/gnome/shell/extensions/clipboard-history" = {
@@ -243,10 +242,6 @@ in
         { class = "crx_.*"; }
         { class = "org.gnome.Calculator"; }
         { class = "wl-clipboard"; }
-        {
-          class = "^(steam|steamwebhelper)$";
-          title = ".*(login|sign in|loading|starting|updating|splash|logout|log out|sign out).*";
-        }
         { title = "crx_.*"; }
         { title = "^(.*is sharing (your screen|a window)\\.)$"; }
       ];

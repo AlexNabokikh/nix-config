@@ -17,14 +17,6 @@
 
   outputs = inputs: {
     nixosConfigurations = {
-      energy = inputs.nixpkgs.lib.nixosSystem {
-        modules = [
-          inputs.home-manager.nixosModules.home-manager
-          ./modules/nixos/base.nix
-          ./hosts/energy
-        ];
-      };
-
       xps = inputs.nixpkgs.lib.nixosSystem {
         modules = [
           inputs.home-manager.nixosModules.home-manager
