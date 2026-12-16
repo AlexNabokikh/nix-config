@@ -1,8 +1,21 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
+let
+  # List order determines the shortcuts, starting at Shift-1.
+  resources = [
+    "pods"
+    "deployments"
+    "nodes"
+    "services"
+    "ingress"
+    "pulses"
+    "events"
+  ];
+in
 {
   home.packages = with pkgs; [
     kubectl
@@ -23,43 +36,16 @@
         logoless = true;
       };
       skins.transparent = "${config.programs.k9s.package}/share/k9s/skins/transparent.yaml";
-      hotKeys = {
-        shift-1 = {
-          shortCut = "Shift-1";
-          description = "Show pods";
-          command = "pods";
-        };
-        shift-2 = {
-          shortCut = "Shift-2";
-          description = "Show deployments";
-          command = "deployments";
-        };
-        shift-3 = {
-          shortCut = "Shift-3";
-          description = "Show nodes";
-          command = "nodes";
-        };
-        shift-4 = {
-          shortCut = "Shift-4";
-          description = "Show services";
-          command = "services";
-        };
-        shift-5 = {
-          shortCut = "Shift-5";
-          description = "Show Ingress";
-          command = "ingress";
-        };
-        shift-6 = {
-          shortCut = "Shift-6";
-          description = "Show Pulses";
-          command = "pulses";
-        };
-        shift-7 = {
-          shortCut = "Shift-7";
-          description = "Show Events";
-          command = "events";
-        };
-      };
+      hotKeys = builtins.listToAttrs (
+        lib.imap1 (
+          index: resource:
+          lib.nameValuePair "shift-${toString index}" {
+            shortCut = "Shift-${toString index}";
+            description = "Show ${resource}";
+            command = resource;
+          }
+        ) resources
+      );
     };
   };
 }
