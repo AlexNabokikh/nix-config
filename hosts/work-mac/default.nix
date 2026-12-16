@@ -1,3 +1,10 @@
+{ lib, ... }:
+let
+  remap = src: dst: {
+    HIDKeyboardModifierMappingSrc = lib.fromHexString src;
+    HIDKeyboardModifierMappingDst = lib.fromHexString dst;
+  };
+in
 {
   networking.hostName = "PL-OLX-KCGXHGK3PY";
   user.name = "alexander.nabokikh";
@@ -19,25 +26,15 @@
       "--set"
       (builtins.toJSON {
         UserKeyMapping = [
-          {
-            # Fn (0xff00000003) -> left Control (0x7000000e0).
-            HIDKeyboardModifierMappingSrc = 1095216660483;
-            HIDKeyboardModifierMappingDst = 30064771296;
-          }
-          {
-            # Right Command -> right Option
-            HIDKeyboardModifierMappingSrc = 30064771303;
-            HIDKeyboardModifierMappingDst = 30064771302;
-          }
+          # Fn → left Control
+          (remap "0xff00000003" "0x7000000e0")
+
+          # Right Command → right Option
+          (remap "0x7000000e7" "0x7000000e6")
+
           # Swap section symbol (§) and backtick/tilde
-          {
-            HIDKeyboardModifierMappingSrc = 30064771125;
-            HIDKeyboardModifierMappingDst = 30064771172;
-          }
-          {
-            HIDKeyboardModifierMappingSrc = 30064771172;
-            HIDKeyboardModifierMappingDst = 30064771125;
-          }
+          (remap "0x700000035" "0x700000064")
+          (remap "0x700000064" "0x700000035")
         ];
       })
     ];
