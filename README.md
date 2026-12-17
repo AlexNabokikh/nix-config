@@ -20,14 +20,25 @@ If Nix isn't installed, run `make install-nix` and open a new terminal.
 From the repository root:
 
 ```sh
-make check                # Build without activating
-make install-nix-darwin   # First activation
+make check            # Build without activating
+make darwin-rebuild   # First activation
 ```
+
+`make darwin-rebuild` uses the flake's pinned version of nix-darwin for both
+the first activation and subsequent rebuilds.
 
 In **System Settings → Privacy & Security**, grant AeroSpace **Accessibility**
 access and `/usr/bin/hidutil` **Input Monitoring** access. Use **⌘⇧G** in the
 file chooser to enter the path. The [keyboard remaps](darwin/keyboard.nix)
 target the built-in MacBook keyboard with a Polish layout.
+
+After granting Input Monitoring, run the remapping agent again:
+
+```sh
+launchctl kickstart "gui/$(id -u)/org.nixos.keyboard-remap"
+```
+
+If the remaps still don't take effect, log out and back in.
 
 Select the [dynamic wallpaper](assets/wallpaper.heic) manually in **System Settings → Wallpaper**.
 

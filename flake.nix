@@ -37,6 +37,6 @@
       darwinConfigurations.${hostName} = mac;
       packages.${system}.darwin-rebuild = inputs.nix-darwin.packages.${system}.darwin-rebuild;
       checks.${system}.darwin = mac.system;
-      formatter.${system} = inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree;
+      formatter.${system} = mac.pkgs.nixfmt-tree;
     };
 }

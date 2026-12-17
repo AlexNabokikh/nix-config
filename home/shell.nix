@@ -22,7 +22,6 @@
         "--bind 'ctrl-e:execute(nvim -- {+})'"
       ];
       defaultOptions = [
-        "--bind '?:toggle-preview'"
         "--color=base16,border:bright-black"
         "--gutter=' '"
         "--height=40%"
@@ -41,6 +40,7 @@
 
     starship = {
       enable = true;
+      validateFiles.config = true;
       settings = {
         add_newline = false;
         format =
