@@ -3,6 +3,7 @@
 -- Add any additional options here
 vim.opt.winbar = "%=%m %f"
 vim.g.snacks_animate = false
+vim.g.filetype_tf = "terraform"
 
 vim.filetype.add({
   extension = { tofu = "opentofu" },

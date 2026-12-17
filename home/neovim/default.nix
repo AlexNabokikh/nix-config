@@ -20,9 +20,7 @@
       pyright
       ruff
       shfmt
-      stdenv.cc
       stylua
-      tflint
       tofu-ls
       tree-sitter
       vscode-langservers-extracted
