@@ -1,4 +1,3 @@
-FLAKE ?= .
 # Also works before nix-darwin enables flakes on the first switch.
 NIX := nix --extra-experimental-features "nix-command flakes"
 
@@ -14,16 +13,16 @@ help:
 	@echo "  nix-gc               Delete old generations and collect garbage"
 
 install-nix:
-	bash -o pipefail -c 'curl -fsSL https://nixos.org/nix/install | sh -s -- --daemon --yes'
+	bash -o pipefail -c 'curl -fsSL https://nixos.org/nix/install | sh -s -- --daemon --yes --no-channel-add'
 
 install-nix-darwin:
-	sudo $(NIX) run --inputs-from . nix-darwin#darwin-rebuild -- switch --flake "$(FLAKE)"
+	$(NIX) run .#darwin-rebuild -- switch --sudo --flake .
 
 check:
 	$(NIX) flake check --no-update-lock-file
 
 darwin-rebuild:
-	sudo darwin-rebuild switch --flake "$(FLAKE)"
+	darwin-rebuild switch --sudo --flake .
 
 fmt:
 	$(NIX) fmt

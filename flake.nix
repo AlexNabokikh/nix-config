@@ -28,12 +28,14 @@
           {
             networking.hostName = hostName;
             nixpkgs.hostPlatform = system;
+            system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
           }
         ];
       };
     in
     {
       darwinConfigurations.${hostName} = mac;
+      packages.${system}.darwin-rebuild = inputs.nix-darwin.packages.${system}.darwin-rebuild;
       checks.${system}.darwin = mac.system;
       formatter.${system} = inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree;
     };
