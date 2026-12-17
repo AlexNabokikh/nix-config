@@ -11,7 +11,6 @@
       settings = {
         inline_height = 25;
         invert = true;
-        search_mode = "fuzzy";
       };
       flags = [ "--disable-up-arrow" ];
     };
@@ -19,9 +18,10 @@
     fzf = {
       enable = true;
       historyWidget.command = "";
-      defaultOptions = [
-        "--bind '?:toggle-preview'"
+      fileWidget.options = [
         "--bind 'ctrl-e:execute(nvim -- {+})'"
+      ];
+      defaultOptions = [
         "--color=base16,border:bright-black"
         "--gutter=' '"
         "--height=40%"
@@ -40,6 +40,7 @@
 
     starship = {
       enable = true;
+      validateFiles.config = true;
       settings = {
         add_newline = false;
         format =

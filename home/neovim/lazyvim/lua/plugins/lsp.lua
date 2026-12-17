@@ -30,15 +30,14 @@ return {
           },
         },
       },
-      ruff = {},
-      tofu_ls = {},
-      yamlls = {
-        settings = {
-          yaml = {
-            keyOrdering = false,
-          },
-        },
+      ruff = {
+        on_attach = function(client)
+          -- Let Pyright handle Python hover requests.
+          client.server_capabilities.hoverProvider = false
+        end,
       },
+      tofu_ls = {},
+      yamlls = {},
     },
   },
 }

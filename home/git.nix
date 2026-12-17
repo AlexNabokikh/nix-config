@@ -10,7 +10,7 @@
         pull.rebase = true;
       };
       signing = {
-        key = "C5810093";
+        key = "881B259AD65A41A4264CCDB60F7FDC7FC5810093";
         format = "openpgp";
         signByDefault = true;
       };

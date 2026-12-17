@@ -43,7 +43,6 @@ in
       })
     ];
     RunAtLoad = true;
-    KeepAlive = false;
   };
 
   system.defaults = {
