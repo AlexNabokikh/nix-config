@@ -1,9 +1,8 @@
-{ lib, ... }:
 {
   imports = [
     ./alacritty.nix
     ./git.nix
-    ./k8s.nix
+    ./kubernetes.nix
     ./neovim
     ./packages.nix
     ./scripts
@@ -11,6 +10,6 @@
     ./tmux.nix
   ];
 
-  home.stateVersion = lib.mkDefault "26.11";
+  home.stateVersion = "26.11";
   xdg.enable = true;
 }
