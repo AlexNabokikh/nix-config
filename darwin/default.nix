@@ -1,10 +1,5 @@
-{ lib, pkgs, ... }:
 let
   username = "alexander.nabokikh";
-
-  docker = pkgs.writeShellScriptBin "docker" ''
-    exec ${lib.getExe pkgs.podman} "$@"
-  '';
 in
 {
   imports = [
@@ -24,6 +19,7 @@ in
   '';
 
   nixpkgs.config.allowUnfree = true;
+
   nix = {
     channel.enable = false;
     optimise.automatic = true;
@@ -33,16 +29,10 @@ in
     ];
   };
 
-  environment.systemPackages = [
-    docker
-    pkgs.mos
-    pkgs.podman
-  ];
-
   # Home Manager initializes completion and the prompt.
   programs.zsh = {
     enableBashCompletion = false;
-    enableGlobalCompInit = false;
+    enableCompletion = false;
     promptInit = "";
   };
 
