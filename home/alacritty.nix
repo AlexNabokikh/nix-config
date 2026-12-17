@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 let
   # Terminal tools inherit this palette through ANSI colors.
   normal = {
@@ -38,7 +34,6 @@ in
         primary = {
           background = normal.black;
           foreground = normal.white;
-          bright_foreground = bright.white;
         };
         cursor = {
           text = normal.black;
@@ -60,7 +55,7 @@ in
       };
 
       window = {
-        decorations = "buttonless";
+        decorations = "Buttonless";
         dynamic_padding = true;
         padding = {
           x = 2;
