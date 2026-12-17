@@ -11,7 +11,6 @@
       settings = {
         inline_height = 25;
         invert = true;
-        search_mode = "fuzzy";
       };
       flags = [ "--disable-up-arrow" ];
     };
@@ -19,9 +18,11 @@
     fzf = {
       enable = true;
       historyWidget.command = "";
+      fileWidget.options = [
+        "--bind 'ctrl-e:execute(nvim -- {+})'"
+      ];
       defaultOptions = [
         "--bind '?:toggle-preview'"
-        "--bind 'ctrl-e:execute(nvim -- {+})'"
         "--color=base16,border:bright-black"
         "--gutter=' '"
         "--height=40%"
