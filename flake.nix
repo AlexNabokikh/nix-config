@@ -1,44 +1,40 @@
 {
-  description = "NixOS and nix-darwin configs for my machines";
+  description = "macOS configuration with nix-darwin and Home Manager";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs: {
-    nixosConfigurations = {
-      xps = inputs.nixpkgs.lib.nixosSystem {
-        modules = [
-          inputs.home-manager.nixosModules.home-manager
-          ./modules/nixos/base.nix
-          ./hosts/xps
-        ];
-      };
-    };
+  outputs =
+    inputs:
+    let
+      hostName = "PL-OLX-KCGXHGK3PY";
+      system = "aarch64-darwin";
 
-    darwinConfigurations = {
-      "PL-OLX-KCGXHGK3PY" = inputs.nix-darwin.lib.darwinSystem {
+      mac = inputs.nix-darwin.lib.darwinSystem {
         modules = [
           inputs.home-manager.darwinModules.home-manager
-          ./modules/darwin/base.nix
-          ./hosts/work-mac
+          ./darwin
+          {
+            networking.hostName = hostName;
+            nixpkgs.hostPlatform = system;
+          }
         ];
       };
+    in
+    {
+      darwinConfigurations.${hostName} = mac;
+      checks.${system}.darwin = mac.system;
+      formatter.${system} = inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree;
     };
-
-    formatter = {
-      x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
-      aarch64-darwin = inputs.nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
-    };
-  };
 }

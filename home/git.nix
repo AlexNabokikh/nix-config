@@ -1,4 +1,3 @@
-{ lib, pkgs, ... }:
 {
   programs = {
     git = {
@@ -22,9 +21,7 @@
     delta = {
       enable = true;
       enableGitIntegration = true;
-      options = {
-        syntax-theme = "ansi";
-      };
+      options.syntax-theme = "ansi";
     };
 
     lazygit = {
@@ -38,10 +35,5 @@
         ];
       };
     };
-  };
-
-  services.gpg-agent = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-    enable = true;
-    pinentry.package = pkgs.pinentry-gnome3;
   };
 }
