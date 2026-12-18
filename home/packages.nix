@@ -1,16 +1,10 @@
-{ lib, pkgs, ... }:
-let
-  dockerCompat = pkgs.writeShellScriptBin "docker" ''
-    exec ${lib.getExe pkgs.podman} "$@"
-  '';
-in
+{ pkgs, ... }:
 {
   home.packages = with pkgs; [
     anki-bin
     awscli2
     brave
     dig
-    dockerCompat
     fd
     go
     jq
@@ -19,8 +13,6 @@ in
     openconnect
     opentofu
     pipenv
-    podman
-    podman-compose
     python3
     ripgrep
     telegram-desktop
