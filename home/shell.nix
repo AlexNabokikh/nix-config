@@ -18,10 +18,8 @@
     fzf = {
       enable = true;
       historyWidget.command = "";
-      fileWidget.options = [
-        "--bind 'ctrl-e:execute(nvim -- {+})'"
-      ];
       defaultOptions = [
+        "--bind 'ctrl-e:execute(nvim -- {+})'"
         "--color=base16,border:bright-black"
         "--gutter=' '"
         "--height=40%"

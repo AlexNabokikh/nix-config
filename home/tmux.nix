@@ -3,6 +3,19 @@
   pkgs,
   ...
 }:
+let
+  openProject = pkgs.writeShellScript "tmux-open-project" ''
+    set -euo pipefail
+
+    root="$HOME/Documents/repositories"
+    project=$(
+      fd --base-directory "$root" --type d --hidden --max-depth 2 --exclude .git |
+        fzf --scheme=path --no-height
+    )
+
+    tmux new-window -c "$root/$project" -n "$(basename "$project")"
+  '';
+in
 {
   programs.tmux = {
     enable = true;
@@ -70,8 +83,8 @@
       # Reload tmux config by pressing prefix + R
       bind R source-file "${config.xdg.configHome}/tmux/tmux.conf" \; display "TMUX Conf Reloaded"
 
-      # Open project selector in a popup
-      bind -n C-f display-popup -E cd-to-project
+      # Open a project in a new window
+      bind -n C-f display-popup -E ${openProject}
     '';
   };
 }

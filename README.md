@@ -46,7 +46,7 @@ Select the [dynamic wallpaper](assets/wallpaper.heic) manually in **System Setti
 
 - [darwin/](darwin/default.nix) configures Nix, macOS preferences,
   keyboard shortcuts, and [AeroSpace](darwin/aerospace.nix).
-- [home/](home/default.nix) manages user packages, shell tools, scripts,
+- [home/](home/default.nix) manages user packages, shell tools, [tmux](home/tmux.nix),
   [Neovim](home/neovim), and the [Alacritty](home/alacritty.nix) palette
   used by terminal applications.
 

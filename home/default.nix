@@ -5,7 +5,6 @@
     ./kubernetes.nix
     ./neovim
     ./packages.nix
-    ./scripts
     ./shell.nix
     ./tmux.nix
   ];
