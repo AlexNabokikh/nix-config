@@ -7,7 +7,7 @@ and [Home Manager](https://github.com/nix-community/home-manager).
 
 ## Setup
 
-Clone the repository on a Mac with the Xcode Command Line Tools installed.
+Clone the repository on a Mac with the Xcode Command Line Tools installed (`xcode-select --install`).
 Before building, adjust the configuration for your machine:
 
 1. In [flake.nix](flake.nix), set `hostName` to the output of `scutil --get LocalHostName`.
