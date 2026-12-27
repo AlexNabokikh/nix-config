@@ -19,6 +19,14 @@ in
   '';
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [
+    (_: prev: {
+      # FIXME: temoporary fix for telegram-desktop
+      microsoft-gsl = prev.microsoft-gsl.overrideAttrs {
+        doCheck = false;
+      };
+    })
+  ];
 
   nix = {
     channel.enable = false;
