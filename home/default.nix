@@ -9,6 +9,9 @@
     ./tmux.nix
   ];
 
-  home.stateVersion = "26.11";
+  home = {
+    preferXdgDirectories = true;
+    stateVersion = "26.11";
+  };
   xdg.enable = true;
 }
