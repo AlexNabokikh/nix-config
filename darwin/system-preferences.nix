@@ -41,6 +41,7 @@
     dock = {
       autohide = true;
       expose-animation-duration = 0.15;
+      expose-group-apps = true;
       show-recents = false;
       showhidden = true;
       persistent-apps = [ ];
