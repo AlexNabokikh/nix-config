@@ -15,7 +15,14 @@
     pipenv
     python3
     ripgrep
-    telegram-desktop
+    # FIXME: temporary fix for telegram-desktop
+    (telegram-desktop.override {
+      unwrapped = telegram-desktop.unwrapped.override {
+        microsoft-gsl = microsoft-gsl.overrideAttrs {
+          doCheck = false;
+        };
+      };
+    })
   ];
 
   programs = {
