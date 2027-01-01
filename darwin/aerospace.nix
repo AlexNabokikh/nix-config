@@ -76,7 +76,6 @@ in
             {
               esc = "reload-config";
               r = "flatten-workspace-tree";
-              f = "layout floating tiling";
               backspace = "close-all-windows-but-current";
               alt-shift-h = "join-with left";
               alt-shift-j = "join-with down";
